@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Amigo Secreto - Login</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <h2>Amigo Secreto</h2>
+</header>
+
+<div class="container">
+    <h1>Acessar Sorteio</h1>
+
+    <form method="POST" action="/login">
+        <label>Seu Nome:</label>
+        <select name="nome" required>
+            <option value="">Selecione</option>
+            {% for pessoa in pessoas %}
+                <option value="{{ pessoa }}">{{ pessoa }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Código recebido:</label>
+        <input type="password" name="codigo" required>
+
+        <button type="submit">Entrar</button>
+    </form>
+</div>
+
+</body>
+</html>
